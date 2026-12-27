@@ -17,7 +17,14 @@ jobs:
           node-version: 22
       - name: print node application
         run: node -v
+      - name: collecting cache for tests
+        uses: actions/cache@v6
+        id: npm-cache # use this to check for `cache-hit` ==> if: steps.npm-cache.outputs.cache-hit != 'true'
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
       - name: Install dependencies
+        if: steps.npm-cache.outputs.cache-hit != 'true'
         run: npm install
       - name: Run Tests
         run: npm run test
@@ -35,7 +42,14 @@ jobs:
           node-version: 22
       - name: print node application
         run: node -v
+      - name: collecting cache for tests
+        uses: actions/cache@v6
+        id: npm-cache # use this to check for `cache-hit` ==> if: steps.npm-cache.outputs.cache-hit != 'true'
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
       - name: Install dependencies
+        if: steps.npm-cache.outputs.cache-hit != 'true'
         run: npm install
       - name: Build Project
         run: npm run build   
