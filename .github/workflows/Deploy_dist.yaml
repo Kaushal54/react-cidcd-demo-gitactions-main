@@ -1,5 +1,5 @@
 name: Deploy dist folder
-on: push
+on: [push, workflow_dispatch]
 jobs:
   tests:
     runs-on: ubuntu-latest
@@ -53,9 +53,22 @@ jobs:
         run: npm install
       - name: Build Project
         run: npm run build   
+      - name : upload dist artiface 
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-files
+          path: dist
   deploy:
     needs: builds
     runs-on: ubuntu-latest
     steps:
+      - name: download dist artifact 
+        uses: actions/checkout@v4
+        with:
+          name: dist-files
+          path: dist
       - name: Deploy Dist
-        run: echo "Deploying dist folder"
+        run: |
+          echo Deploying below files
+          ls dist
+          echo Deploying dist folder
