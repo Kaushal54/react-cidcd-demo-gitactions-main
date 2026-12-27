@@ -1,5 +1,14 @@
 name: Deploy dist folder
-on: [push, workflow_dispatch]
+# on: [push, workflow_dispatch]
+on:
+  push:
+    branches:
+      - main
+      - 'feature/**'
+    paths-ignore:
+      - README.md
+      - '.github/workflows/*'
+  workflow_dispatch:
 jobs:
   tests:
     runs-on: ubuntu-latest
