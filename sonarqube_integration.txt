@@ -1,0 +1,6 @@
+# https://sonarcloud.io/project/configuration/GitHubActions?id=Kaushal54_react-cidcd-demo-gitactions-main
+
+1. Import Github repo in sonarQube and create the project
+2. Administration > Analysis method > Disable (Automatic analysis) & Select with GitHub Action
+3. Copy SONAR Token & its value and paste it into Github repo settings > Secreats and variables > Action > Add repo secreats
+4. Create sonar-project.properties files and paste the instruction as per sonarqube
